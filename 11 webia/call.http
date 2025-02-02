@@ -1,0 +1,6 @@
+POST http://localhost:3001/generate
+Content-Type: application/json
+
+{
+    "prompt": "haz una calculadora en javascript"
+}

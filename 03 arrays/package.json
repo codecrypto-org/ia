@@ -1,0 +1,16 @@
+{
+  "name": "array-operations",
+  "version": "1.0.0",
+  "description": "Operaciones con arrays",
+  "main": "main.js",
+  "scripts": {
+    "test": "jest",
+    "start": "node main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+} 

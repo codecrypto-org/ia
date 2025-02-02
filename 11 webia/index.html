@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Deepseek Stream Test</title>
+    <style>
+        .container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          margin: 20px;
+          gap: 10px;
+        }
+        textarea {
+          width: 80%;
+          height: 100px;
+          padding: 10px;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+        }
+        button {
+          padding: 10px 20px;
+          background-color: #007bff;
+          color: white;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+        button:hover {
+          background-color: #0056b3;
+        }
+      </style>
+  </head>
+  <body>
+   
+    <div class="container">
+      <textarea
+        id="promptInput"
+        placeholder="Escribe tu prompt aquí..."
+      >Buenos dias, como estas?</textarea>
+      <button id="sendButton" type="submit" onclick="send()">Enviar</button>
+    </div>
+    <pre id="response" style="width: 50%; margin: 0 auto; white-space: pre-wrap;"></pre>
+    <script>
+      const responseDiv = document.getElementById("response");
+      function send() {
+        console.log(document.getElementById("promptInput").value);
+        responseDiv.innerHTML = "";
+        fetch("http://localhost:3001/generate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            prompt: document.getElementById("promptInput").value,
+          }),
+        })
+          .then((response) => {
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+
+            function readStream() {
+              reader.read().then(({ done, value }) => {
+                if (done) {
+                  return;
+                }
+                const text = decoder.decode(value);
+                responseDiv.innerHTML += text;
+                readStream();
+              });
+            }
+
+            readStream();
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+          });
+      }
+    </script>
+  </body>
+</html>
